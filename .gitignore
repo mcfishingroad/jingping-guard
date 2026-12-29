@@ -1,0 +1,24 @@
+# Build outputs
+build/
+dist/
+test/classes/
+test/fixtures/dist/
+*.apk
+*.idsig
+
+# Signing secrets (never commit)
+keystore/
+*.jks
+*.keystore
+key.properties
+
+# Android tooling / IDE
+.gradle/
+.idea/
+local.properties
+*.iml
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
