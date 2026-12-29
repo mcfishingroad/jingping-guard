@@ -12,6 +12,14 @@ JingPing Guard is an open-source, local-first Android ad and junk-app guard for 
 
 > 这是一个家庭场景的轻量守护工具，不是杀毒软件，也不是广告拦截的万能方案。使用前请阅读文末“已知限制”。
 
+## 介绍视频
+
+[![B站：给长辈手机做一层清爽守护](docs/screenshots/cover.png)](https://www.bilibili.com/video/BV1XR2TzrEMU)
+
+B站介绍视频：<https://www.bilibili.com/video/BV1XR2TzrEMU>
+
+16:9 / 1080p / 约 71 秒，字幕内嵌。画面中的 `XXX清理 / XXX小说 / XXX视频` 是自建测试应用，自检域名已做打码；旁白由本地 GPT-SoVITS 模型合成（AI 配音）。
+
 ## 截图
 
 以下截图来自 Android 12 模拟器，扫描列表里的 `XXX清理 / XXX小说 / XXX视频` 是自建的演示测试应用，不是真实软件；自检域名做了打码处理。
@@ -32,7 +40,7 @@ JingPing Guard is an open-source, local-first Android ad and junk-app guard for 
 
 ## 安装与首次设置
 
-1. 从 GitHub Releases 下载并安装 APK（或自行构建）。
+1. 从 [GitHub Releases](https://github.com/mcfishingroad/jingping-guard/releases/latest) 下载并安装 APK（或自行构建）。
 2. 打开应用，按引导完成 VPN 授权、无障碍授权和电池优化。
 3. Android 13 及以上如果无障碍开关是灰的，需要在“应用信息 → 右上角菜单 → 允许受限设置”里放行。
 4. 回到首页，确认显示“保护中”。建议重启一次手机后再确认。
@@ -89,7 +97,7 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 
 请妥善保管签名密钥：丢失后不能覆盖升级，也不要把 `keystore/`、`*.jks` 或密码提交到仓库。
 
-本仓库中的 Release APK 由维护者自己的签名密钥签名；证书指纹会在发布页单独标注。仓库不包含任何签名密钥。
+本仓库中的 Release APK 由维护者自己的签名密钥签名；仓库不包含任何签名密钥。当前 v1.0.0 的签名证书 SHA-256 为 `5a3edbd64471f18e92f6f2871d0938c24a4fe871274b7255c9fbdf7c0787854b`。
 
 ## 测试
 
