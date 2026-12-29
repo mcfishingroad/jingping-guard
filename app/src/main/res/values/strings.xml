@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">净屏守护</string>
+    <string name="accessibility_label">净屏守护 · 垃圾拦截</string>
+    <string name="accessibility_summary">退出可疑垃圾软件、拦截可疑安装、关闭全屏弹窗广告。</string>
+    <string name="accessibility_description">用于保护长辈手机：识别高风险应用并将其退出，取消可疑的应用安装，关闭全屏弹窗广告。仅在本机判断，不收集、不上传任何屏幕内容或输入内容。</string>
+    <string name="notification_channel_status">守护状态</string>
+    <string name="notification_channel_status_desc">显示广告过滤是否在运行</string>
+    <string name="notification_channel_alerts">风险提醒</string>
+    <string name="notification_channel_alerts_desc">发现可疑应用或保护被关闭时提醒</string>
+    <string name="notification_channel_critical">保护失效提醒</string>
+    <string name="notification_channel_critical_desc">广告过滤或垃圾拦截失效时用高优先级提醒</string>
+    <string name="notification_status_title">净屏守护正在保护手机</string>
+    <string name="notification_status_text">广告过滤已开启 · 点开查看</string>
+</resources>

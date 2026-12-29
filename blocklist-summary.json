@@ -1,0 +1,10 @@
+{
+  "generatedAt": "2026-12-29T09:18:24.503Z",
+  "sourceCounts": {
+    "adaway.txt": 6538,
+    "neohosts-basic.txt": 2151,
+    "yoyo.txt": 3282
+  },
+  "uniqueBlocked": 12025,
+  "allowlist": 22
+}

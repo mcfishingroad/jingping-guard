@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background">#F6F4EC</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_soft">#F0F4F0</color>
+    <color name="text_primary">#1D2B24</color>
+    <color name="text_secondary">#5C6D64</color>
+    <color name="text_muted">#85938C</color>
+    <color name="primary">#147A56</color>
+    <color name="primary_dark">#0C5540</color>
+    <color name="primary_soft">#E1F2EA</color>
+    <color name="primary_soft_2">#C9E4D8</color>
+    <color name="amber">#F0A53A</color>
+    <color name="amber_dark">#8A5A10</color>
+    <color name="amber_soft">#FFF2D9</color>
+    <color name="danger">#C2463C</color>
+    <color name="danger_dark">#93332B</color>
+    <color name="danger_soft">#FBEAE8</color>
+    <color name="warning">#A86412</color>
+    <color name="outline">#DDE4DD</color>
+    <color name="divider">#EBEFEA</color>
+    <color name="white">#FFFFFF</color>
+    <color name="hero_start">#126C4E</color>
+    <color name="hero_end">#0B4C39</color>
+    <color name="hero_warn_start">#9B641E</color>
+    <color name="hero_warn_end">#6D4310</color>
+    <color name="scrim">#66000000</color>
+    <color name="disabled_fill">#AEB9B3</color>
+    <color name="keypad_text">#1D2B24</color>
+</resources>

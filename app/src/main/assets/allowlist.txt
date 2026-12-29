@@ -1,0 +1,23 @@
+# Essential login, payment and connectivity domains. Allowlist wins.
+95516.com
+alipay.com
+alipayobjects.com
+captive.apple.com
+captive.cmcc
+conn1.oppomobile.com
+conn2.oppomobile.com
+connect.rom.miui.com
+connectivitycheck.android.com
+connectivitycheck.gstatic.com
+connectivitycheck.platform.hicloud.com
+connectivitycheck.platform.hihonor.com
+tenpay.com
+unionpay.com
+unionpaysecure.com
+wechat.com
+weixin.com
+weixin.qq.com
+wifi.vivo.com.cn
+www.gstatic.com
+www.msftconnecttest.com
+www.msftncsi.com
