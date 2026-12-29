@@ -14,9 +14,9 @@ JingPing Guard is an open-source, local-first Android ad and junk-app guard for 
 
 ## 介绍视频
 
-[![B站：给长辈手机做一层清爽守护](docs/screenshots/cover.png)](https://www.bilibili.com/video/BV1XR2TzrEMU)
+[![B站：净屏守护｜给长辈手机做一层清爽守护](docs/screenshots/cover.png)](https://www.bilibili.com/video/BV1XR2TzrEMU)
 
-B站介绍视频：<https://www.bilibili.com/video/BV1XR2TzrEMU>
+B站介绍视频：[净屏守护：给长辈手机做一层清爽守护](https://www.bilibili.com/video/BV1XR2TzrEMU)
 
 16:9 / 1080p / 约 71 秒，字幕内嵌。画面中的 `XXX清理 / XXX小说 / XXX视频` 是自建测试应用，自检域名已做打码；旁白由本地 GPT-SoVITS 模型合成（AI 配音）。
 
