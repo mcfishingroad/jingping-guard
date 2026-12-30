@@ -4,7 +4,7 @@
 
 ## 1. 已执行的 JVM 单元测试
 
-`test/DnsPacketTest.java` 在普通 JVM 上测试不依赖 Android 运行时的核心逻辑，共 77 项断言：
+`test/DnsPacketTest.java` 在普通 JVM 上测试不依赖 Android 运行时的核心逻辑，共 77 项断言；`test/SystemAppPolicyTest.java` 另有 20 项系统/厂商预装应用保护断言：
 
 - IPv4/UDP 报文构造、头部校验和与解析；
 - DNS 查询解析（域名、类型、问题区长度、大小写归一）；
@@ -13,7 +13,8 @@
 - 上游失败时返回 SERVFAIL；
 - 截断、IPv6、空包等畸形输入拒绝；
 - 拦截列表的子域、父域、放行覆盖与后缀欺骗防护；
-- 广告 Activity 类名判断：常见广告页类名命中，正常类名不误判。
+- 广告 Activity 类名判断：常见广告页类名命中，正常类名不误判；
+- 厂商/系统包名前缀、设备品牌前缀、系统分区路径识别（MIUI、华为、ColorOS、三星等），普通应用不被误保护。
 
 运行：
 
@@ -21,14 +22,16 @@
 $env:JAVA_HOME = 'C:\path\to\jdk-17'
 $env:ANDROID_HOME = 'C:\path\to\android-sdk'
 $cp = "build\classes;$env:ANDROID_HOME\platforms\android-34\android.jar"
-& "$env:JAVA_HOME\bin\javac.exe" -encoding UTF-8 -cp $cp -d test\classes test\DnsPacketTest.java
+& "$env:JAVA_HOME\bin\javac.exe" -encoding UTF-8 -cp $cp -d test\classes test\DnsPacketTest.java test\SystemAppPolicyTest.java
 & "$env:JAVA_HOME\bin\java.exe" -cp "test\classes;$cp" com.jingping.guard.DnsPacketTest
+& "$env:JAVA_HOME\bin\java.exe" -cp "test\classes;$cp" com.jingping.guard.SystemAppPolicyTest
 ```
 
 最近结果：
 
 ```text
 ALL 77 DNS/BLOCKLIST/AD-CLASS TESTS PASSED
+ALL 20 SYSTEM-POLICY TESTS PASSED
 ```
 
 ## 2. 模拟器设备测试
@@ -52,6 +55,16 @@ ALL 77 DNS/BLOCKLIST/AD-CLASS TESTS PASSED
 | 无障碍失效提醒 | 强行停止后无障碍被系统关闭，重新打开应用会出现高优先级提醒，可跳转到系统无障碍页面 |
 | 安装窗口事件缺失 | 使用只声明点击事件的测试构建，轮询兜底仍能取消受控安装确认 |
 | 后台新装应用 | 应用进程存活时动态接收包广播并显示新装风险提醒 |
+
+### v1.0.1 误报修复回归
+
+在 Android 12 模拟器上用合成测试夹具验证：
+
+- 使用 `com.miui.*` 命名空间的“手机管家”测试包不会再进入可疑列表；
+- 只声明安装、悬浮窗、查询已安装应用、使用情况、修改设置等权限且名称正常的测试工具，不会再进入可疑列表；
+- 名称像清理/加速工具的垃圾测试应用仍然被判为高风险。
+
+同时 JVM 新增 20 项系统/厂商预装应用保护断言，总计 97 项全部通过。
 
 ## 3. 尚未覆盖 / 已知边界
 

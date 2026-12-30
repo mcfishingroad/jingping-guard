@@ -108,8 +108,7 @@ public final class AppScanner {
         int checked = 0;
         for (ApplicationInfo ai : installed) {
             if (ai == null || ai.packageName == null) continue;
-            if ((ai.flags & ApplicationInfo.FLAG_SYSTEM) != 0) continue;
-            if ((ai.flags & ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) != 0) continue;
+            if (isProtectedApp(ai)) continue;
             if (context.getPackageName().equals(ai.packageName)) continue;
             checked++;
             if (TRUSTED.contains(ai.packageName) || whitelist.contains(ai.packageName)) {
@@ -134,6 +133,7 @@ public final class AppScanner {
     public static JunkApp riskForPackage(Context context, String packageName) {
         if (packageName == null) return null;
         if (context.getPackageName().equals(packageName)) return null;
+        if (isSystemOrPreinstalled(context, packageName)) return null;
         if (TRUSTED.contains(packageName)) return null;
         if (Prefs.getWhitelist(context).contains(packageName)) return null;
         JunkApp cached = CACHE.get(packageName);
@@ -144,6 +144,7 @@ public final class AppScanner {
     public static boolean isTrusted(Context context, String packageName) {
         if (packageName == null) return true;
         if (context.getPackageName().equals(packageName)) return true;
+        if (isSystemOrPreinstalled(context, packageName)) return true;
         if (TRUSTED.contains(packageName)) return true;
         return Prefs.getWhitelist(context).contains(packageName);
     }
@@ -158,6 +159,35 @@ public final class AppScanner {
 
     public static void invalidateAll() {
         CACHE.clear();
+    }
+
+    /**
+     * System apps and OEM-preinstalled apps must never be listed, notified or
+     * auto-exited. Besides the framework flags, vendor ROMs can leave a
+     * preinstalled app without FLAG_SYSTEM, so also check system partitions,
+     * system UIDs and the package namespace used by device vendors.
+     */
+    static boolean isProtectedApp(ApplicationInfo ai) {
+        if (ai == null) return true;
+        if ((ai.flags & ApplicationInfo.FLAG_SYSTEM) != 0
+                || (ai.flags & ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) != 0) {
+            return true;
+        }
+        if (ai.uid < 10000) return true;
+        if (SystemAppPolicy.isSystemPartitionPath(ai.sourceDir)) return true;
+        return SystemAppPolicy.isSystemPackageName(ai.packageName, Build.MANUFACTURER, Build.BRAND);
+    }
+
+    static boolean isSystemOrPreinstalled(Context context, String packageName) {
+        if (packageName == null) return true;
+        try {
+            ApplicationInfo ai = context.getPackageManager().getApplicationInfo(packageName, 0);
+            return isProtectedApp(ai);
+        } catch (PackageManager.NameNotFoundException e) {
+            return false;
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     /**
@@ -189,9 +219,8 @@ public final class AppScanner {
             CharSequence rawLabel = ai.loadLabel(pm);
             String label = rawLabel == null ? packageName : rawLabel.toString().trim();
             if (label.isEmpty()) label = packageName;
-            if ((ai.flags & ApplicationInfo.FLAG_SYSTEM) != 0
-                    || (ai.flags & ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) != 0) {
-                JunkApp system = new JunkApp(packageName, label, "系统应用", 0, JunkApp.LEVEL_LOW);
+            if (isProtectedApp(ai)) {
+                JunkApp system = new JunkApp(packageName, label, "系统/预装应用", 0, JunkApp.LEVEL_LOW);
                 CACHE.put(packageName, system);
                 return system;
             }
@@ -221,10 +250,9 @@ public final class AppScanner {
                     "万能钥匙", "wifi钥匙", "wifi万能", "免费wifi", "wifi密码", "wifi共享",
                     "网络钥匙", "wifi助手", "wifimaster", "wifikey", "freewifi",
                     "wifipassword");
-            nameScore += scoreKeywordGroup(text, reasons, 3, "名称像伪系统管家",
-                    "手机管家", "系统清理", "内存管家", "电池管家", "安全中心", "系统优化",
-                    "加速大师", "降温大师", "fakesystem", "sysclean", "batteryguard",
-                    "memoryguard");
+            nameScore += scoreKeywordGroup(text, reasons, 3, "名称像清理/加速类管家",
+                    "内存管家", "电池管家", "加速大师", "降温大师",
+                    "fakesystem", "sysclean", "batteryguard", "memoryguard");
             nameScore += scoreKeywordGroup(text, reasons, 3, "名称像万能播放器/视频工具",
                     "万能播放", "万能视频", "万能影视");
             nameScore += scoreKeywordGroup(text, reasons, 3, "名称像第三方游戏盒子/安装器",
@@ -303,11 +331,10 @@ public final class AppScanner {
             if (nameScore >= 3 && total >= 4 && strongEvidence) {
                 level = JunkApp.LEVEL_HIGH;
             } else if (nameScore >= 3
-                    || (nameScore > 0 && total >= 3)
-                    || total >= 5) {
-                // Permission-only matches need two red flags (total >= 5) and are
-                // deliberately kept at "需留意" so a useful tool is never auto-closed
-                // just because of its permissions.
+                    || (nameScore > 0 && total >= 3)) {
+                // Permissions are only supporting evidence for a junk-like name.
+                // A normal tool with many permissions must not become a candidate
+                // just because it is permission-heavy.
                 level = JunkApp.LEVEL_MEDIUM;
             } else {
                 level = JunkApp.LEVEL_LOW;

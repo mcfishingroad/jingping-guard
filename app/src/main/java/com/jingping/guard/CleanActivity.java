@@ -185,11 +185,11 @@ public class CleanActivity extends Activity implements JunkAdapter.Listener {
 
     private void updateSummary() {
         if (foundCount > 0) {
-            tvScanSummary.setText("检查了 " + checkedCount + " 个应用，发现 " + foundCount
+            tvScanSummary.setText("检查了 " + checkedCount + " 个应用（不含系统/预装），发现 " + foundCount
                     + " 个可疑应用。建议优先清理高风险应用；放行过的应用不再出现。");
         } else {
             tvScanSummary.setText("检查了 " + checkedCount
-                    + " 个应用，没有发现明显可疑的应用。");
+                    + " 个应用（不含系统/预装），没有发现明显可疑的应用。");
         }
     }
 

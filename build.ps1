@@ -6,8 +6,8 @@ $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $src = Join-Path $root 'app\src\main'
 $build = Join-Path $root 'build'
 $dist = Join-Path $root 'dist'
-$versionName = '1.0.0'
-$versionCode = 1
+$versionName = '1.0.1'
+$versionCode = 2
 
 # Toolchain: set JAVA_HOME (JDK 17 or newer) and ANDROID_HOME, or edit the SDK default.
 $jdk = $env:JAVA_HOME

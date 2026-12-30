@@ -4,8 +4,6 @@ import android.accessibilityservice.AccessibilityService;
 import android.accessibilityservice.AccessibilityServiceInfo;
 import android.app.ActivityManager;
 import android.content.Context;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
 import android.graphics.PixelFormat;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
@@ -446,15 +444,7 @@ public class GuardAccessibilityService extends AccessibilityService {
     }
 
     private boolean isSystemPackage(String pkg) {
-        try {
-            ApplicationInfo ai = getPackageManager().getApplicationInfo(pkg, 0);
-            return (ai.flags & ApplicationInfo.FLAG_SYSTEM) != 0
-                    || (ai.flags & ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) != 0;
-        } catch (PackageManager.NameNotFoundException e) {
-            return true;
-        } catch (Exception e) {
-            return false;
-        }
+        return AppScanner.isSystemOrPreinstalled(this, pkg);
     }
 
     private String collectText(AccessibilityNodeInfo root) {
